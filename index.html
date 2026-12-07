@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root{ --bg:#000; --text:#ededed; --muted:#7a7a7a; --dim:#4a4a4a; --line:#1c1c1c; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -151,6 +151,50 @@
   .box input{width:100%;background:#000;border:1px solid var(--dim);color:var(--text);font:inherit;padding:12px;border-radius:4px;outline:none;margin-bottom:12px}
   .box .row{display:flex;gap:10px;justify-content:flex-end}
   .box .err{color:#c66;font-size:12px;margin:-4px 0 10px;display:none}
+
+  /* ===== black + hot pink (studio) ===== */
+  :root{ --accent:#FF2E93; --bg:#000; --text:#e8e8e8; --muted:#8c8c8c; --dim:#444; --line:#1c1c1c; }
+  body{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:0}
+  .wrap{max-width:1040px}
+  .promo{background:var(--accent);color:#000;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+  nav{border-bottom:1px solid #222}
+  .logo{color:var(--accent);font-weight:800;font-size:18px;letter-spacing:6px;text-transform:uppercase;white-space:nowrap}
+  @media(max-width:600px){ .logo{font-size:15px;letter-spacing:3px} nav .wrap{height:auto;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:10px} nav .links{gap:14px;font-size:10px;flex-wrap:wrap} }
+  nav .links{font-size:11px;letter-spacing:2px;text-transform:uppercase}
+  header{padding:72px 0 40px}
+  .kicker{font-size:11px;letter-spacing:3px;color:var(--muted)}
+  h1{margin-top:14px;font-size:clamp(38px,8vw,60px);font-weight:800;line-height:1.05;letter-spacing:-1px}
+  h1 .pk{color:var(--accent)}
+  .tagline{margin-top:20px;color:#a8a8a8;font-size:14px}
+  .genres{letter-spacing:3px;text-transform:uppercase;font-size:11px}
+  .search{border-color:#2a2a2a;border-radius:0}
+  .search button{background:var(--accent);color:#000;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .featured{border-color:#2a2a2a;border-radius:0}
+  .featured .label{color:var(--accent);letter-spacing:3px;text-transform:uppercase;font-size:10px}
+  .featured .ftitle{font-weight:800;letter-spacing:-.5px}
+  h2{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  .beat .cover img{filter:grayscale(1)}
+  .beat.playing .cover img,.beat:hover .cover img{filter:none}
+  .cover{border-radius:0}
+  .title{font-weight:700}
+  .btn{border-radius:0;border-color:#444;letter-spacing:1px}
+  .btn.solid{background:transparent;color:var(--accent);border-color:var(--accent);font-weight:700}
+  .btn.solid:hover{background:var(--accent);color:#000}
+  .bar i,.bar i::after{background:var(--accent)}
+  .tag{border-radius:0;text-transform:uppercase;letter-spacing:2px;font-size:10px}
+  .tag.on{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
+  .badge,.chip{border-radius:0}
+  .badge.new{border-color:var(--accent);color:var(--accent)}
+  .lic .pop{border-color:var(--accent);color:var(--accent)}
+  .lic .price{font-weight:700}
+  .deal{border-color:var(--accent);border-radius:0}
+  .perk,.terms,.box{border-radius:0}
+  .faq summary::after{color:var(--accent)}
+  :focus-visible{outline-color:var(--accent)}
+  .controls select,.filters input,.filters select{border-radius:0}
+  .featured>*{min-width:0}
+  .featured .actions{flex-wrap:wrap}
+  @media(max-width:600px){ .featured .label{font-size:9px;letter-spacing:2px} .btn{white-space:normal} }
 </style>
 </head>
 <body>
@@ -158,10 +202,11 @@
 <div class="promo">buy 2 beats, get 1 free — any lease</div>
 <nav>
   <div class="wrap">
-    <a href="#" class="logo"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="c"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#ece8e1"/><g clip-path="url(#c)" fill="#141414"><path d="M2 6 C9 2 16 6 15 13 C14 19 7 20 3 16 C0 13 -1 8 2 6Z"/><path d="M24 2 C31 0 38 5 37 12 C36 17 29 17 26 13 C23 9 21 4 24 2Z"/><path d="M8 26 C14 23 21 27 20 33 C19 39 11 41 7 37 C4 34 4 28 8 26Z"/><path d="M28 24 C33 22 39 26 38 31 C37 35 32 36 29 33 C26 30 25 26 28 24Z"/><path d="M19 17 C21 16 23 17 23 19 C23 21 21 22 19 21 C18 20 18 18 19 17Z"/></g><circle cx="20" cy="20" r="19" fill="none" stroke="#2a2a2a"/></svg>jj brunet</a>
+    <a href="#" class="logo"><svg class="mark" style="display:none" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="c"><circle cx="20" cy="20" r="19"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#ece8e1"/><g clip-path="url(#c)" fill="#141414"><path d="M2 6 C9 2 16 6 15 13 C14 19 7 20 3 16 C0 13 -1 8 2 6Z"/><path d="M24 2 C31 0 38 5 37 12 C36 17 29 17 26 13 C23 9 21 4 24 2Z"/><path d="M8 26 C14 23 21 27 20 33 C19 39 11 41 7 37 C4 34 4 28 8 26Z"/><path d="M28 24 C33 22 39 26 38 31 C37 35 32 36 29 33 C26 30 25 26 28 24Z"/><path d="M19 17 C21 16 23 17 23 19 C23 21 21 22 19 21 C18 20 18 18 19 17Z"/></g><circle cx="20" cy="20" r="19" fill="none" stroke="#2a2a2a"/></svg><span>J J B R U N E T</span></a>
     <div class="links">
       <a href="#beats">beats</a>
       <a href="#free">free beats</a>
+      <a href="https://payhip.com/b/NJYUI">visualizers</a>
       <a href="#licenses">licenses</a>
       <a href="#faq">faq</a>
       <a href="#contact">contact</a>
@@ -171,7 +216,8 @@
 
 <header>
   <div class="wrap">
-    <h1>JJ Brunet</h1>
+    <div class="kicker">// PRODUCER · DRUMS + ARRANGEMENT</div>
+    <h1>your next song<br><span class="pk">starts here.</span></h1>
     <p class="tagline">100+ beats for underground artists. free downloads &amp; instant leases.</p>
     <p class="genres">rage · underground · plugg · melodic · trap</p>
     <form class="search" onsubmit="event.preventDefault();(document.getElementById('beats').hidden ? document.getElementById('free') : document.getElementById('beats')).scrollIntoView();">
