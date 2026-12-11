@@ -333,6 +333,10 @@
       <button type="button" class="btn ghost" id="mCancel">cancel</button>
       <button type="submit" class="btn solid">download</button>
     </div>
+    <div id="mDone" style="display:none;margin-top:14px">
+      <p id="mInApp" style="display:none">you're in the instagram/tiktok browser, it blocks downloads. tap <b>•••</b> up top → <b>open in browser</b>, then download again.</p>
+      <p>didn't start? <a id="mLink" href="#" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">tap here for the mp3</a> (on iphone: open it, tap share → save to files).</p>
+    </div>
   </form>
 </div>
 
@@ -615,9 +619,14 @@ form.onsubmit = e => {
     body: JSON.stringify({ email, beat: freeBeat.title, _subject: `free download: ${freeBeat.title}`, _template: 'table' }) }).catch(() => {});
   const a = document.createElement('a'); a.href = freeBeat.file; const k = (freeBeat.key || '').replace(' minor','min').replace(' major','maj');
   a.download = `${freeBeat.title} ${freeBeat.bpm}bpm${k ? ' ' + k : ''} (prod. JJ Brunet${freeBeat.with ? ' x ' + freeBeat.with : ''}).mp3`;
-  document.body.appendChild(a); a.click(); a.remove();
-  modal.classList.remove('open'); mEmail.value = '';
+  const inApp = /Instagram|FBAN|FBAV|musical_ly|BytedanceWebview|TikTok/i.test(navigator.userAgent);
+  if (!inApp) { document.body.appendChild(a); a.click(); a.remove(); }
+  const ml = document.getElementById('mLink'); ml.href = freeBeat.file; ml.setAttribute('download', a.download);
+  document.getElementById('mInApp').style.display = inApp ? 'block' : 'none';
+  document.getElementById('mDone').style.display = 'block';
+  mEmail.value = '';
 };
+const _openFree = openFree; openFree = b => { document.getElementById('mDone').style.display = 'none'; _openFree(b); };
 
 /* free list */
 const freeList = document.getElementById('freeList'), fq = document.getElementById('fq'), fmin = document.getElementById('fmin'), fmax = document.getElementById('fmax'),
